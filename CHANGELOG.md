@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0-beta.4
+
+- Report a missing receipt as an unknown outcome. Check provider history before retrying.
+- Pin new Claude local and wrap installs to the selected adapter version. Recognize pinned entries during verification.
+
 ## 0.3.0-beta.3
 
 - Match public source to the previously published receipt-containment and conservative action-classification fixes.

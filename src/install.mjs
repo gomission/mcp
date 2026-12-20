@@ -10,6 +10,8 @@ import path from "node:path";
 // - mcpServers.mission   -> full local Mission install (if present)
 // - mcpServers.gomission -> @gomission/mcp adapter (remote, local hold, or proxy)
 export const SERVER_KEY = "gomission";
+const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+export const MCP_SPEC = `${pkg.name}@${pkg.version}`;
 
 export function claudeConfigPath(platform = process.platform, home = os.homedir()) {
   if (platform === "darwin") {
@@ -50,7 +52,7 @@ export function buildMissionEntry({ mode = "remote", workspace = "", remoteUrl =
     // classifies each tools/call and holds consequential calls before the child.
     const entry = {
       command: "npx",
-      args: ["-y", "@gomission/mcp", "serve", "--wrap"],
+      args: ["-y", MCP_SPEC, "serve", "--wrap"],
     };
     if (workspace) entry.env = { MISSION_WORKSPACE: workspace };
     return entry;
@@ -60,7 +62,7 @@ export function buildMissionEntry({ mode = "remote", workspace = "", remoteUrl =
   // receipts to that workspace.
   const entry = {
     command: "npx",
-    args: ["-y", "@gomission/mcp", "serve"],
+    args: ["-y", MCP_SPEC, "serve"],
   };
   if (workspace) entry.env = { MISSION_WORKSPACE: workspace };
   return entry;

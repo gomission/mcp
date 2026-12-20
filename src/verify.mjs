@@ -9,7 +9,7 @@
 // without filing a support thread.
 
 import fs from "node:fs";
-import { claudeConfigPath, readExistingConfig, SERVER_KEY, REMOTE_MCP_URL } from "./install.mjs";
+import { MCP_SPEC, claudeConfigPath, readExistingConfig, SERVER_KEY, REMOTE_MCP_URL } from "./install.mjs";
 import { pasteStepWarning, readUsageStats } from "./usage-stats.mjs";
 import {
   LEGACY_PREFERRED_PROTOCOL_VERSION,
@@ -29,7 +29,7 @@ export function isRecognizedModernProbeError(code) {
   return [-32020, -32021, UNSUPPORTED_PROTOCOL_VERSION_ERROR].includes(code);
 }
 
-function classifyEntry(entry) {
+export function classifyEntry(entry) {
   if (!entry || typeof entry !== "object") return { mode: "missing" };
   if (entry.url) return { mode: "remote-url", url: entry.url };
   const args = Array.isArray(entry.args) ? entry.args : [];
@@ -37,7 +37,9 @@ function classifyEntry(entry) {
     const urlArg = args.find((a) => /^https?:\/\//.test(a));
     return { mode: "remote-bridge", url: urlArg || REMOTE_MCP_URL };
   }
-  if (entry.command === "npx" && args.includes("@gomission/mcp") && args.includes("serve")) {
+  if (entry.command === "npx" && args.some(arg =>
+    typeof arg === "string" && /^@gomission\/mcp(?:@\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?)?$/.test(arg)
+  ) && args.includes("serve")) {
     if (args.includes("--wrap")) {
       return { mode: "local-proxy", workspace: entry.env?.MISSION_WORKSPACE || "" };
     }
@@ -216,11 +218,11 @@ export async function verifyInstall({ json = false, probe = true, configFile = c
 
   process.stdout.write(`Claude Desktop config: ${configFile}\n`);
   if (!present) {
-    process.stdout.write("Status: config file does not exist. Run: npx -y @gomission/mcp install-claude\n");
+    process.stdout.write("Status: config file does not exist. Run: npx -y " + MCP_SPEC + " install-claude\n");
     return 2;
   }
   if (!entry) {
-    process.stdout.write("Status: no `gomission` entry. Run: npx -y @gomission/mcp install-claude\n");
+    process.stdout.write("Status: no `gomission` entry. Run: npx -y " + MCP_SPEC + " install-claude\n");
     return 2;
   }
   process.stdout.write(`Mode:   ${describeMode(classification.mode)}\n`);

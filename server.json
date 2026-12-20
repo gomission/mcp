@@ -8,13 +8,13 @@
     "url": "https://github.com/gomission/mcp",
     "source": "github"
   },
-  "version": "0.3.0-beta.3",
+  "version": "0.3.0-beta.4",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@gomission/mcp",
-      "version": "0.3.0-beta.3",
+      "version": "0.3.0-beta.4",
       "transport": {
         "type": "stdio"
       },
