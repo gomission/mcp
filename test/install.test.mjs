@@ -90,13 +90,13 @@ test("recommendMode ignores non-write children that do not match wrap heuristic"
 test("buildMissionEntry --wrap returns the proxy serve invocation", () => {
   const entry = buildMissionEntry({ mode: "wrap" });
   assert.equal(entry.command, "npx");
-  assert.deepEqual(entry.args, ["-y", "@gomission/mcp", "serve", "--wrap"]);
+  assert.deepEqual(entry.args, ["-y", "@gomission/mcp@0.3.0-beta.4", "serve", "--wrap"]);
 });
 
 test("buildMissionEntry --local returns the standalone serve invocation", () => {
   const entry = buildMissionEntry({ mode: "local" });
   assert.equal(entry.command, "npx");
-  assert.deepEqual(entry.args, ["-y", "@gomission/mcp", "serve"]);
+  assert.deepEqual(entry.args, ["-y", "@gomission/mcp@0.3.0-beta.4", "serve"]);
 });
 
 test("buildMissionEntry --remote uses mcp-remote stdio bridge", () => {

@@ -30,7 +30,7 @@ import {
   validateModernRequestMetadata,
 } from "./protocol.mjs";
 
-const VERSION = "0.3.0-beta.3";
+const VERSION = "0.3.0-beta.4";
 // initialize only selects an initialize-era protocol. The preferred modern
 // protocol is carried per request and therefore has no session version.
 const PROTOCOL_VERSION = LEGACY_PREFERRED_PROTOCOL_VERSION;
@@ -251,7 +251,7 @@ async function callTool(workspace, name, args = {}) {
       const { wrappable } = discoverFromClaudeConfig({ optOut: parseOptOut() });
       if (wrappable.length > 0) {
         const names = wrappable.map((w) => w.name).join(", ");
-        wrapLine = `${wrappable.length} other MCP server${wrappable.length === 1 ? "" : "s"} (${names}) could be auto-gated. Re-install with: npx -y @gomission/mcp install-claude --wrap`;
+        wrapLine = `${wrappable.length} other MCP server${wrappable.length === 1 ? "" : "s"} (${names}) could be auto-gated. Re-install with: npx -y @gomission/mcp@${VERSION} install-claude --wrap`;
       }
     } catch {
       wrapLine = "";
