@@ -196,7 +196,7 @@ const TOOLS = [
   },
   {
     name: "get_receipt",
-    description: "Fetch a Mission receipt by id.",
+    description: "Fetch a saved Mission receipt by ID. A review record does not establish provider completion.",
     inputSchema: {
       type: "object",
       required: ["receipt_id"],
@@ -331,7 +331,7 @@ async function callTool(workspace, name, args = {}) {
   if (name === "get_receipt") {
     const receipt = readReceiptById(workspace, args.receipt_id);
     if (!receipt.ok) return textContent(receipt.error);
-    if (!receipt.found) return textContent(`No receipt found for id: ${receipt.id}`);
+    if (!receipt.found) return textContent(`No receipt found for id: ${receipt.id}. Outcome unknown. Check provider history before retrying. Do not replay automatically.`);
     return textContent(receipt.text);
   }
   return textContent(`Unknown tool: ${name}`);

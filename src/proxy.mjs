@@ -274,7 +274,7 @@ export class Proxy {
       },
       {
         name: "get_receipt",
-        description: "Fetch a Mission receipt by id.",
+        description: "Fetch a saved Mission receipt by ID. A review record does not establish provider completion.",
         inputSchema: { type: "object", required: ["receipt_id"], properties: { receipt_id: { type: "string" } } },
       },
     ];
@@ -325,7 +325,7 @@ export class Proxy {
     if (name === "get_receipt") {
       const receipt = readReceiptById(this.workspace, args.receipt_id);
       if (!receipt.ok) return this.textContent(receipt.error);
-      if (!receipt.found) return this.textContent(`No receipt found for id: ${receipt.id}`);
+      if (!receipt.found) return this.textContent(`No receipt found for id: ${receipt.id}. Outcome unknown. Check provider history before retrying. Do not replay automatically.`);
       return this.textContent(receipt.text);
     }
     return this.textContent(`Unknown built-in tool: ${name}`);
