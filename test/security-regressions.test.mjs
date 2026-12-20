@@ -94,7 +94,7 @@ test("security: standalone get_receipt rejects traversal and symlinks while pres
   fs.symlinkSync(path.join(root, "outside.json"), path.join(receipts, "gm-symlink.json"));
   const calls = [
     { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "security-test", version: "1" } } },
-    ...["../../outside", "gm-symlink", "gm-valid"].map((receipt_id, index) => ({
+    ...["../../outside", "gm-symlink", "gm-valid", "gm-missing"].map((receipt_id, index) => ({
       jsonrpc: "2.0", id: index + 2, method: "tools/call", params: { name: "get_receipt", arguments: { receipt_id } },
     })),
   ];
@@ -110,4 +110,6 @@ test("security: standalone get_receipt rejects traversal and symlinks while pres
   assert.match(response(3), /invalid receipt file/i);
   assert.doesNotMatch(processResult.stdout, /must-not-leak/);
   assert.match(response(4), /expected-valid-receipt/);
+  assert.match(response(5), /Outcome unknown.*before retrying/);
+  assert.equal(fs.existsSync(path.join(receipts, "gm-missing.json")), false);
 });

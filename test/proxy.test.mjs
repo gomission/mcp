@@ -277,3 +277,10 @@ test("get_receipt round-trips a written receipt", async () => {
   assert.match(text, new RegExp(receiptId));
   assert.match(text, /email\.send\.external/);
 });
+
+test("missing receipt is inconclusive and creates no action", async () => {
+  const { proxy } = makeProxyWithChildren({});
+  const result = await proxy.callTool("get_receipt", { receipt_id: "gm-missing" });
+  assert.match(extractText(result), /Outcome unknown.*before retrying/);
+  assert.equal(listReceipts(proxy.workspace).length, 0);
+});
